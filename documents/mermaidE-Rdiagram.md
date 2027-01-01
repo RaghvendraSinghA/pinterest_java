@@ -1,19 +1,20 @@
-# Pinterest ER Diagram
+**# Pinterest ER Diagram
 
 ```mermaid
 erDiagram
     USER ||--o{ PIN : uploads
-    USER ||--o{ PIN : saves
     USER ||--o{ LIKE : gives
     USER ||--o{ COMMENT : writes
-    USER ||--o{ FOLLOW : follows
 
     PIN ||--o{ LIKE : receives
     PIN ||--o{ COMMENT : has
-    PIN ||--o{ SAVE : has
+    COMMENT ||--o{ COMMENT : has_replies
 
-    USER ||--o{ MESSAGE : sends
-    USER ||--o{ MESSAGE : receives
+    USER ||--o{ BOARD : creates
+    BOARD ||--o{ BOARD_PIN : contains
+    PIN ||--o{ BOARD_PIN : added_to
+
+
 
     USER {
         int id PK
@@ -49,27 +50,23 @@ erDiagram
         datetime created_at
     }
 
-    FOLLOW {
-        int id PK
-        int follower_id FK
-        int following_id FK
-        datetime created_at
-    }
 
-    SAVE {
+    BOARD {
         int id PK
         int user_id FK
-        int pin_id FK
+        string name
+        string description
+        boolean is_private
         datetime created_at
     }
 
-    MESSAGE {
-        int id
-        int sender_id FK
-        int receiver_id FK
-        string content
-        datetime created_at
+    BOARD_PIN {
+        int id PK
+        int board_id FK
+        int pin_id FK
+        datetime saved_at
     }
+
 
 ```
 
@@ -78,4 +75,4 @@ erDiagram
 A PIN represents a design or post uploaded by a user.
 
 #### SAVE
-A SAVE represents a design or post saved by a user in his/her account.
+A SAVE represents a design or post saved by a user in his/her account.**
